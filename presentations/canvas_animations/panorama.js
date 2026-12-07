@@ -21,13 +21,14 @@ document.addEventListener('DOMContentLoaded', () => {
   function draw() {
     if (!imgW || !imgH) return;
 
-    ctx.clearRect(0, 0, canvasXSize, canvasYSize);
-    ctx.drawImage(img, Math.round(x), y, imgW, imgH);
-    ctx.drawImage(img, Math.round(x + imgW), y, imgW, imgH);
-
     if (x <= -imgW) {
-      x = 0;
+      x += imgW;
     }
+
+    ctx.clearRect(0, 0, canvasXSize, canvasYSize);
+  for (let drawX = x; drawX < canvasXSize; drawX += imgW) {
+    ctx.drawImage(img, Math.round(drawX), 0, imgW, imgH);
+  }
 
     x -= dx;
   }
