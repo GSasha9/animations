@@ -15,7 +15,6 @@ p {
   border-radius: 14px;
   overflow: hidden;
   background: white;
-  scroll-behavior: smooth;
 }
 
 .anchor-nav {
@@ -40,6 +39,7 @@ p {
 .anchor-scroll {
   height: 330px;
   overflow-y: scroll;
+  /* scroll-behavior: smooth; */
 }
 
 .anchor-section {
