@@ -426,12 +426,12 @@
           <div class="motion-line"></div>
 
           <div class="content">
-            <h1><span>CSS</span> Animations</h1>
+            <h1>Современная веб-интерактивность</h1>
 
             <div class="line"></div>
 
             <div class="subtitle">
-              Современная веб-интерактивность: Scroll, Viewport и UI-эффекты
+              Scroll, Viewport и UI-эффекты
             </div>
           </div>
         </section>
@@ -841,13 +841,14 @@ observer.observe(element);</code></pre>
         <section class="slide">
           <h2>Что сообщает Observer?</h2>
 
-          <pre><code class="language-javascript">const observer = new IntersectionObserver(
-  (entries) =&gt; {
-    entries.forEach((entry) =&gt; {
-      console.log(entry.isIntersecting);
-    });
+          <pre><code class="language-javascript">const observer = new IntersectionObserver((entries) => {
+  console.log(entries[0].isIntersecting); 
+  // entries[0] - потому что даже если мы наблюдаем за одним объектом, 
+  // браузер передаёт записи в виде массива
+  if(entries[0].isIntersecting){
+    ...
   }
-);</code></pre>
+});</code></pre>
 
           <div style="margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 25px">
             <div style="padding: 30px; border-radius: 14px; background: #f3f4f6">
@@ -1202,7 +1203,8 @@ if (activeLink) {
 
   const progress = scrollTop / height;
 
-  document.querySelector(".progress").style.transform = `scaleX(${progress})`;
+  //масштабируем элемент по горизонтали
+  document.querySelector(".progress").style.transform = `scaleX(${progress})`; 
 });</code></pre>
 
           <div
@@ -1234,41 +1236,7 @@ if (activeLink) {
           </div>
         </section>
 
-        <!--19 -->
-        <section class="slide">
-          <h2>Считаем прогресс и передаём его в CSS</h2>
-
-          <p>JavaScript может только посчитать значение, а отображение оставим CSS.</p>
-
-          <pre style="margin-top: 25px"><code class="language-css">.progress {
-  transform:
-    scaleX(var(--scroll-progress));
-
-  transform-origin: left;
-}</code></pre>
-
-          <div style="margin-top: 30px; padding: 25px; border-radius: 12px; background: #f5f5f5">
-            <div style="font-family: monospace; margin-bottom: 15px">
-              JavaScript
-              <span style="font-size: 1.3em">→</span>
-              <code>--scroll-progress</code>
-              <span style="font-size: 1.3em">→</span>
-              CSS
-            </div>
-
-            <div style="height: 8px; background: #ddd; border-radius: 4px; overflow: hidden">
-              <div style="width: 65%; height: 100%; background: #222; transform-origin: left"></div>
-            </div>
-          </div>
-
-          <p style="margin-top: 25px">
-            <strong>Идея:</strong> JavaScript сообщает состояние, а CSS решает, как это состояние
-            показать.
-          </p>
-          <strong>Полный пример в файле scroll_progress.zip</strong>
-        </section>
-
-        <!--20 -->
+        <!-- 19 -->
         <section class="slide">
           <h2>Parallax: разные скорости движения</h2>
 
@@ -1329,7 +1297,7 @@ if (activeLink) {
           </p>
         </section>
 
-        <!-- 21 -->
+        <!-- 20 -->
         <section class="slide">
           <h2>Scroll parallax: структура</h2>
 
@@ -1365,7 +1333,7 @@ if (activeLink) {
           </p>
         </section>
 
-        <!-- 22 -->
+        <!-- 21 -->
         <section class="slide">
           <h2>Scroll parallax: CSS слоёв</h2>
 
@@ -1392,7 +1360,7 @@ if (activeLink) {
 }</code></pre>
         </section>
 
-        <!-- 23 -->
+        <!-- 22 -->
         <section class="slide">
           <div style="margin-top: 25px; display: grid; grid-template-columns: 1fr; gap: 12px">
             <div style="padding: 18px; background: #f5f5f5; border-radius: 10px">
@@ -1425,7 +1393,7 @@ if (activeLink) {
 └─────────────────────────┘</code></pre>
         </section>
 
-        <!-- 24 -->
+        <!-- 23 -->
         <section class="slide">
           <h2>Scroll parallax: отслеживаем скролл</h2>
 
@@ -1462,7 +1430,7 @@ window.addEventListener('scroll', () =&gt; {
           </div>
         </section>
 
-        <!-- 25 -->
+        <!-- 24 -->
         <section class="slide">
           <h2>Scroll parallax: разная скорость</h2>
 
@@ -1493,7 +1461,7 @@ const foregroundOffset = scrollY * 0.4;</code></pre>
           </p>
         </section>
 
-        <!-- 26 -->
+        <!-- 25 -->
         <section class="slide">
           <h2>Scroll parallax: что происходит при скролле</h2>
 
@@ -1531,7 +1499,7 @@ const foregroundOffset = 500 * 0.4; // 200px</code></pre>
           </p>
         </section>
 
-        <!-- 27 -->
+        <!-- 26 -->
         <section class="slide">
           <h2>Scroll parallax: центрирование переднего слоя</h2>
 
@@ -1568,7 +1536,7 @@ const foregroundOffset = 500 * 0.4; // 200px</code></pre>
           </p>
         </section>
 
-        <!-- 28 -->
+        <!-- 27 -->
         <section class="slide">
           <h2>Parallax на реальных сайтах</h2>
 
@@ -1615,7 +1583,7 @@ const foregroundOffset = 500 * 0.4; // 200px</code></pre>
           </ul>
         </section>
 
-        <!-- 29 -->
+        <!-- 28 -->
         <section class="slide">
           <h2>Mouse parallax: курсор как источник движения</h2>
 
@@ -1657,7 +1625,7 @@ const foregroundOffset = 500 * 0.4; // 200px</code></pre>
           </p>
         </section>
 
-        <!-- 30 -->
+        <!-- 29 -->
         <section class="slide">
           <h2>Mouse parallax: какие элементы двигаются?</h2>
 
@@ -1720,7 +1688,7 @@ const foregroundOffset = 500 * 0.4; // 200px</code></pre>
           <pre><code class="language-javascript">const elements = document.querySelectorAll('.parallax');</code></pre>
         </section>
 
-        <!-- 31 -->
+        <!-- 30 -->
         <section class="slide">
           <h2>Mouse parallax: data-speed</h2>
 
@@ -1764,7 +1732,7 @@ const foregroundOffset = 500 * 0.4; // 200px</code></pre>
           </div>
         </section>
 
-        <!-- 32 -->
+        <!-- 31 -->
         <section class="slide">
           <h2>Mouse parallax: рассчитываем смещение</h2>
 
@@ -1803,7 +1771,7 @@ speed = 0.2;</code></pre>
           </p>
         </section>
 
-        <!-- 33 -->
+        <!-- 32 -->
         <section class="slide">
           <h2>Mouse parallax: применяем transform</h2>
 
@@ -1853,7 +1821,7 @@ speed = 0.2;</code></pre>
           </p>
         </section>
 
-        <!-- 34 -->
+        <!-- 33 -->
         <section class="slide">
           <h2>Mouse Parallax на реальных сайтах</h2>
 
@@ -1891,7 +1859,7 @@ speed = 0.2;</code></pre>
           </ul>
         </section>
 
-        <!-- 35 -->
+        <!-- 34 -->
         <section class="slide">
           <h2>CSS Scroll-Driven Animation</h2>
 
@@ -1919,7 +1887,7 @@ style.transform</code></pre>
 }</code></pre>
         </section>
 
-        <!-- 36 -->
+        <!-- 35 -->
         <section class="slide">
           <h2>animation-timeline: view()</h2>
 
@@ -1965,7 +1933,7 @@ style.transform</code></pre>
           </p>
         </section>
 
-        <!-- 37 -->
+        <!-- 36 -->
         <section class="slide">
           <h2>animation-range: когда запускается анимация?</h2>
 
@@ -1997,7 +1965,7 @@ style.transform</code></pre>
 }</code></pre>
         </section>
 
-        <!-- 38 -->
+        <!-- 37 -->
         <section class="slide">
           <h2>Sticky storytelling: фиксируем изображение</h2>
 
@@ -2024,7 +1992,7 @@ style.transform</code></pre>
           <p style="margin-top: 25px">Поэтому изображение не уезжает вверх вместе с текстом.</p>
         </section>
 
-        <!-- 39 -->
+        <!-- 38 -->
         <section class="slide">
           <h2>Sticky storytelling: шаги</h2>
 
@@ -2070,7 +2038,7 @@ style.transform</code></pre>
           </p>
         </section>
 
-        <!-- 40 -->
+        <!-- 39 -->
         <section class="slide">
           <h2>IntersectionObserver: какой шаг сейчас виден?</h2>
 
@@ -2105,7 +2073,7 @@ style.transform</code></pre>
           <p style="margin-top: 20px">Теперь observer следит за каждым шагом.</p>
         </section>
 
-        <!-- 41 -->
+        <!-- 40 -->
         <section class="slide">
           <h2>IntersectionObserver: дополнительные параметры</h2>
 
@@ -2142,7 +2110,7 @@ style.transform</code></pre>
           </p>
         </section>
 
-        <!-- 42 -->
+        <!-- 41 -->
         <section class="slide">
           <h2>Шаг → состояние → новая картинка</h2>
 
@@ -2169,7 +2137,7 @@ style.transform</code></pre>
           </p>
         </section>
 
-        <!-- 43 -->
+        <!-- 42 -->
         <section class="slide">
           <h2>Cursor-following / Spotlight</h2>
 
@@ -2196,7 +2164,7 @@ style.transform</code></pre>
           </p>
         </section>
 
-        <!-- 44 -->
+        <!-- 43 -->
         <section class="slide">
           <h2>Как получить координаты мыши?</h2>
 
@@ -2224,31 +2192,73 @@ style.transform</code></pre>
           </div>
         </section>
 
-        <!-- 45 -->
+        <!-- 44 -->
         <section class="slide">
-          <h2>Координаты относительно карточки</h2>
+          <h2>Как получить координаты внутри карточки?</h2>
+
+          <p>При движении мыши мы получаем координаты курсора относительно всего окна браузера:</p>
+
+          <pre
+            style="font-size: 1rem"
+          ><code class="language-javascript">event.clientX // координата X курсора
+event.clientY // координата Y курсора</code></pre>
 
           <p>
-            Но нам нужны координаты не относительно всего viewport, а
-            <strong>внутри конкретной карточки</strong>.
+            Но нам нужны координаты относительно самой карточки. Для этого сначала узнаем её
+            положение:
           </p>
 
-          <pre><code class="language-javascript">const rect = card.getBoundingClientRect();
+          <pre
+            style="font-size: 1rem"
+          ><code class="language-javascript">const rect = card.getBoundingClientRect();</code></pre>
 
-const x = event.clientX - rect.left;
+          <p>Метод возвращает координаты границ карточки относительно viewport:</p>
+
+          <pre
+            style="font-size: 1rem"
+          ><code class="language-javascript">rect.left // где начинается карточка слева
+rect.top  // где начинается карточка сверху</code></pre>
+
+          <p><strong>Теперь вычитаем координаты карточки из координат курсора:</strong></p>
+
+          <pre><code class="language-javascript">const x = event.clientX - rect.left;
 const y = event.clientY - rect.top;</code></pre>
 
-          <p style="margin-top: 25px">
-            <strong>getBoundingClientRect()</strong> возвращает положение элемента относительно
-            viewport.
+          <p>
+            В результате получаем координаты курсора уже
+            <strong>относительно левого верхнего угла карточки</strong>.
+          </p>
+        </section>
+
+        <!-- 45 -->
+        <section class="slide">
+          <h2>Пользовательские CSS-переменные</h2>
+
+          <p>В CSS можно создавать собственные переменные, чтобы хранить в них значения.</p>
+
+          <p><strong>1. Создаём переменную:</strong></p>
+
+          <pre><code class="language-css">.card { --color: blue; }</code></pre>
+
+          <p>Имя переменной начинается с двух дефисов <strong>--</strong>.</p>
+
+          <p><strong>2. Используем переменную:</strong></p>
+
+          <pre><code class="language-css">.card { background: var(--color); }</code></pre>
+
+          <p>Чтобы получить значение переменной, используем <strong>var()</strong>.</p>
+
+          <p><strong>3. Меняем значение через JavaScript:</strong></p>
+
+          <pre><code class="language-javascript">card.style.setProperty("--color", "red");</code></pre>
+
+          <p>
+            Теперь значение переменной изменилось с <strong>blue</strong> на <strong>red</strong>.
           </p>
 
-          <pre><code class="language-javascript">rect.left  // левая граница карточки
-rect.top   // верхняя граница карточки</code></pre>
-
-          <p style="margin-top: 20px">
-            Поэтому мы вычитаем положение карточки из положения курсора и получаем координаты
-            <strong>внутри карточки</strong>.
+          <p>
+            <strong>Запомните:</strong> JavaScript может менять значения CSS-переменных, а CSS
+            использует их при оформлении элементов.
           </p>
         </section>
 
@@ -2763,7 +2773,7 @@ button.addEventListener("click", () =&gt; {
           </ul>
         </section>
 
-        <!-- 62 -->
+        <!-- 63 -->
         <section class="slide">
           <h2 style="margin: 0 auto; text-align: center">Спасибо за внимание!</h2>
         </section>
